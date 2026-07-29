@@ -68,7 +68,7 @@ export default function App() {
 
 function BundleBuilderPage() {
   const { catalog, totals, save, restoredFromSave, lastSavedAt } = useBundle()
-  const { toasts, push } = useToasts()
+  const { toasts, push, dismiss } = useToasts()
 
   // Tell a returning shopper why their previous configuration is already here.
   useEffect(() => {
@@ -101,7 +101,7 @@ function BundleBuilderPage() {
         />
       </main>
 
-      <ToastViewport toasts={toasts} />
+      <ToastViewport toasts={toasts} onDismiss={dismiss} />
     </div>
   )
 }

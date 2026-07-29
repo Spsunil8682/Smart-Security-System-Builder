@@ -178,3 +178,14 @@
     animation: none;
   }
 }
+
+/*
+ * The page drops its side gutter at every stacked width, so the panel runs edge
+ * to edge and a rounded corner would sit against the screen edge. Squared off,
+ * as the mobile frame has it.
+ */
+@media (max-width: 1023px) {
+  .step[data-open='true'] {
+    border-radius: 0;
+  }
+}

@@ -3,6 +3,8 @@
 A multi-step bundle builder with a live review panel, built from the Figma design as a
 production-shaped React prototype.
 
+**▶ Live demo: <https://smart-security-system-builder-dp16.vercel.app/>**
+
 ![Desktop](docs/screenshots/desktop.png)
 
 <p align="center">
@@ -42,6 +44,13 @@ per request so you can edit the JSON without restarting. The app's data layer is
 `fetch` behind `VITE_CATALOG_URL`, so static file and API are interchangeable.
 
 After `npm run build`, `npm run api` also serves `dist/`, giving a single-origin deployment.
+
+### Deployment
+
+The live demo is a static Vercel deployment of `npm run build` — no backend, because the catalog
+is a static asset. It's served from the domain root, so the root-absolute asset URLs
+(`/assets/…`, `/data/catalog.json`) resolve as-is; deploying under a sub-path would need Vite's
+`base` set and those URLs prefixed with `import.meta.env.BASE_URL`.
 
 ---
 
@@ -131,8 +140,11 @@ actually laid out, so it can't misfire at one or three columns.
 
 **Responsive behaviour:** two fixed columns at ≥1246px → fluid two columns → single column with
 the review panel underneath at ≤1023px (as in the mobile frame), where the "Let's get started!"
-heading appears. Cards drop to one per row when the column gets narrow, and card internals
-restack via container queries. Verified at 1440 / 768 / 390px with no horizontal overflow.
+heading appears. Every stacked width is full-bleed: the page drops its side gutter and the panels
+square their corners so they run edge to edge, matching the 390px frame — their own inner padding
+(15/20px) keeps text off the screen edge. Cards drop to one per row when the column gets narrow,
+and card internals restack via container queries. Verified at 390 / 600 / 768 / 1023 / 1024 /
+1440px with no horizontal overflow at any width.
 
 **Accessibility:** the accordion uses the heading-wrapped-button ARIA pattern with
 `aria-expanded`/`aria-controls`; steppers have per-item accessible names ("Add one Wyze Cam v4,

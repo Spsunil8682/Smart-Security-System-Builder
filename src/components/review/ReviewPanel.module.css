@@ -87,3 +87,10 @@
   line-height: 1.4;
   color: var(--text-muted);
 }
+
+/* Squared off wherever the panel runs edge to edge (every stacked width). */
+@media (max-width: 1023px) {
+  .panel {
+    border-radius: 0;
+  }
+}
