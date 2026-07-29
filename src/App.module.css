@@ -42,19 +42,25 @@
   }
 }
 
-/* Tablet and below: stack, review panel underneath, as in the mobile frame. */
+/*
+ * Tablet and below: stack, review panel underneath, as in the mobile frame — and
+ * drop the side gutter so the step and review panels run edge to edge at every
+ * stacked width. Their own inner padding (15/20px) keeps text off the screen
+ * edge; the heading carries its own, having no gutter to inherit.
+ */
 @media (max-width: 1023px) {
   .page {
-    padding: 24px 16px 56px;
+    padding: 24px 0 56px;
   }
 
   .layout {
     grid-template-columns: minmax(0, 1fr);
-    max-width: 640px;
+    max-width: none;
     gap: 20px;
   }
 
   .pageTitle {
+    padding-inline: 16px;
     position: static;
     width: auto;
     height: auto;
@@ -72,9 +78,10 @@
   }
 }
 
+/* Phone: same full-bleed treatment, tightened vertically. */
 @media (max-width: 480px) {
   .page {
-    padding: 20px 12px 48px;
+    padding: 20px 0 48px;
   }
 }
 
