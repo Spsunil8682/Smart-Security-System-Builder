@@ -1,0 +1,6 @@
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-steps);
+  min-width: 0;
+}

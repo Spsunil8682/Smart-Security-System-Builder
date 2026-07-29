@@ -1,0 +1,384 @@
+{
+  "version": 1,
+  "currency": "USD",
+  "copy": {
+    "pageTitle": "Let’s get started!",
+    "reviewEyebrow": "Review",
+    "reviewTitle": "Your security system",
+    "reviewSubtitle": "Review your personalized protection system designed to keep what matters most safe.",
+    "savingsCallout": "Congrats! You’re saving {amount} on your security bundle!",
+    "financingLabel": "as low as {amount}/mo",
+    "checkoutLabel": "Checkout",
+    "saveForLaterLabel": "Save my system for later",
+    "emptyReview": "Nothing selected yet — add a camera to start building your system.",
+    "freeLabel": "FREE"
+  },
+  "categories": [
+    {
+      "id": "cameras",
+      "label": "Cameras"
+    },
+    {
+      "id": "sensors",
+      "label": "Sensors"
+    },
+    {
+      "id": "accessories",
+      "label": "Accessories"
+    },
+    {
+      "id": "plan",
+      "label": "Plan"
+    }
+  ],
+  "shipping": {
+    "id": "fast-shipping",
+    "name": "Fast Shipping",
+    "icon": "/assets/icons/shipping.svg",
+    "compareAtPrice": 599,
+    "price": 0
+  },
+  "guarantee": {
+    "image": "/assets/products/satisfaction-badge.png",
+    "title": "30-day hassle-free returns",
+    "body": "If you’re not totally in love with the product, we will refund you 100%."
+  },
+  "financing": {
+    "months": 12
+  },
+  "steps": [
+    {
+      "id": "cameras",
+      "title": "Choose your cameras",
+      "icon": "/assets/icons/step-cameras.svg",
+      "nextLabel": "Next: Choose your plan",
+      "products": [
+        {
+          "id": "cam-v4",
+          "name": "Wyze Cam v4",
+          "description": "The clearest Wyze Cam ever made.",
+          "learnMoreUrl": "#learn-more-cam-v4",
+          "badge": "Save 22%",
+          "compareAtPrice": 3598,
+          "price": 2798,
+          "category": "cameras",
+          "media": {
+            "kind": "image",
+            "src": "/assets/products/cam-v4.png",
+            "width": 101,
+            "height": 137
+          },
+          "variantKind": "color",
+          "variants": [
+            {
+              "id": "white",
+              "label": "White",
+              "swatch": "/assets/swatches/cam-v4-white.png"
+            },
+            {
+              "id": "grey",
+              "label": "Grey",
+              "swatch": "/assets/swatches/cam-v4-grey.png"
+            },
+            {
+              "id": "black",
+              "label": "Black",
+              "swatch": "/assets/swatches/cam-v4-black.png"
+            }
+          ]
+        },
+        {
+          "id": "cam-pan-v3",
+          "name": "Wyze Cam Pan v3",
+          "description": "360° pan and 180° tilt security camera.",
+          "learnMoreUrl": "#learn-more-cam-pan-v3",
+          "badge": "Save 12%",
+          "compareAtPrice": 3998,
+          "price": 3498,
+          "category": "cameras",
+          "media": {
+            "kind": "image",
+            "src": "/assets/products/cam-pan-v3.png",
+            "width": 101,
+            "height": 137
+          },
+          "variantKind": "color",
+          "variants": [
+            {
+              "id": "white",
+              "label": "White",
+              "swatch": "/assets/swatches/cam-pan-v3-white.png"
+            },
+            {
+              "id": "black",
+              "label": "Black",
+              "swatch": "/assets/swatches/cam-pan-v3-black.png"
+            }
+          ]
+        },
+        {
+          "id": "cam-floodlight-v2",
+          "name": "Wyze Cam Floodlight v2",
+          "description": "2K floodlight camera with a 160° wide-angle view for your garage.",
+          "learnMoreUrl": "#learn-more-floodlight-v2",
+          "badge": "Save 22%",
+          "compareAtPrice": 8998,
+          "price": 6998,
+          "category": "cameras",
+          "media": {
+            "kind": "image",
+            "src": "/assets/products/cam-floodlight-v2.png",
+            "width": 100,
+            "height": 151
+          },
+          "variantKind": "color",
+          "variants": [
+            {
+              "id": "white",
+              "label": "White",
+              "swatch": "/assets/swatches/floodlight-white.png"
+            },
+            {
+              "id": "black",
+              "label": "Black",
+              "swatch": "/assets/swatches/floodlight-black.png"
+            }
+          ]
+        },
+        {
+          "id": "duo-cam-doorbell",
+          "name": "Wyze Duo Cam Doorbell",
+          "description": "Two cameras. Two views. Double the porch protection.",
+          "learnMoreUrl": "#learn-more-duo-cam-doorbell",
+          "price": 6998,
+          "category": "cameras",
+          "media": {
+            "kind": "image",
+            "src": "/assets/products/duo-cam-doorbell.png",
+            "width": 101,
+            "height": 101
+          }
+        },
+        {
+          "id": "battery-cam-pro",
+          "name": "Wyze Battery Cam Pro",
+          "description": "Protect anywhere. See everything in 2.5K HDR. No power outlet or electrician needed.",
+          "learnMoreUrl": "#learn-more-battery-cam-pro",
+          "price": 8998,
+          "category": "cameras",
+          "media": {
+            "kind": "image",
+            "src": "/assets/products/battery-cam-pro.png",
+            "width": 101,
+            "height": 101
+          },
+          "variantKind": "color",
+          "variants": [
+            {
+              "id": "white",
+              "label": "White",
+              "swatch": "/assets/products/battery-cam-pro.png"
+            },
+            {
+              "id": "black",
+              "label": "Black",
+              "swatch": "/assets/swatches/battery-cam-pro-black.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "title": "Choose your plan",
+      "icon": "/assets/icons/step-plan.svg",
+      "nextLabel": "Next: Choose your sensors",
+      "selectionMode": "single",
+      "products": [
+        {
+          "id": "plan-cam-unlimited",
+          "name": "Cam Unlimited",
+          "nameHighlight": "Unlimited",
+          "description": "Unlimited camera history, 24/7 continuous recording and smart AI detection for every camera you own.",
+          "learnMoreUrl": "#learn-more-cam-unlimited",
+          "badge": "Save 23%",
+          "compareAtPrice": 1299,
+          "price": 999,
+          "priceSuffix": "/mo",
+          "category": "plan",
+          "media": {
+            "kind": "icon",
+            "src": "/assets/icons/plan-badge.svg",
+            "width": 101,
+            "height": 101
+          }
+        },
+        {
+          "id": "plan-cam-plus",
+          "name": "Cam Plus",
+          "nameHighlight": "Plus",
+          "description": "Person, package, vehicle and pet detection with unlimited video length, on a single camera.",
+          "learnMoreUrl": "#learn-more-cam-plus",
+          "price": 299,
+          "priceSuffix": "/mo",
+          "category": "plan",
+          "media": {
+            "kind": "icon",
+            "src": "/assets/icons/plan-badge.svg",
+            "width": 101,
+            "height": 101
+          }
+        },
+        {
+          "id": "plan-cam-basic",
+          "name": "Cam Basic",
+          "description": "12-second event videos and motion detection, always included at no extra cost.",
+          "learnMoreUrl": "#learn-more-cam-basic",
+          "price": 0,
+          "priceSuffix": "/mo",
+          "category": "plan",
+          "media": {
+            "kind": "icon",
+            "src": "/assets/icons/plan-badge.svg",
+            "width": 101,
+            "height": 101
+          }
+        }
+      ]
+    },
+    {
+      "id": "sensors",
+      "title": "Choose your sensors",
+      "icon": "/assets/icons/step-sensors.svg",
+      "nextLabel": "Next: Add extra protection",
+      "products": [
+        {
+          "id": "sense-hub",
+          "name": "Wyze Sense Hub (Required)",
+          "description": "The brain of your system. Connects every sensor and keeps monitoring during a power or Wi-Fi outage.",
+          "learnMoreUrl": "#learn-more-sense-hub",
+          "compareAtPrice": 2992,
+          "price": 0,
+          "locked": true,
+          "lockedQuantity": 1,
+          "lockedNote": "Included with your system",
+          "category": "sensors",
+          "media": {
+            "kind": "image",
+            "src": "/assets/products/sense-hub.png",
+            "width": 101,
+            "height": 101
+          }
+        },
+        {
+          "id": "motion-sensor",
+          "name": "Wyze Sense Motion Sensor",
+          "description": "Detects movement up to 25 feet away and triggers your system instantly.",
+          "learnMoreUrl": "#learn-more-motion-sensor",
+          "price": 2999,
+          "category": "sensors",
+          "media": {
+            "kind": "image",
+            "src": "/assets/products/motion-sensor.png",
+            "width": 101,
+            "height": 101
+          }
+        }
+      ]
+    },
+    {
+      "id": "protection",
+      "title": "Add extra protection",
+      "icon": "/assets/icons/step-protection.svg",
+      "products": [
+        {
+          "id": "microsd-card",
+          "name": "Wyze MicroSD Card",
+          "description": "Record 24/7 locally so nothing is missed, even if your Wi-Fi drops.",
+          "learnMoreUrl": "#learn-more-microsd-card",
+          "price": 2098,
+          "category": "accessories",
+          "media": {
+            "kind": "image",
+            "src": "/assets/products/microsd-card.png",
+            "width": 101,
+            "height": 101
+          },
+          "variantKind": "capacity",
+          "variants": [
+            {
+              "id": "32gb",
+              "label": "32GB",
+              "price": 698
+            },
+            {
+              "id": "128gb",
+              "label": "128GB",
+              "price": 1398
+            },
+            {
+              "id": "256gb",
+              "label": "256GB",
+              "price": 2098
+            }
+          ]
+        },
+        {
+          "id": "protection-plan-2yr",
+          "name": "2-Year Protection Plan",
+          "description": "Accident and hardware coverage for every device in this bundle, with free replacements.",
+          "learnMoreUrl": "#learn-more-protection-plan",
+          "compareAtPrice": 3499,
+          "price": 2499,
+          "badge": "Save 28%",
+          "category": "accessories",
+          "media": {
+            "kind": "icon",
+            "src": "/assets/icons/step-protection.svg",
+            "width": 101,
+            "height": 101
+          }
+        }
+      ]
+    }
+  ],
+  "seed": {
+    "openStepId": "cameras",
+    "activeVariants": {
+      "cam-v4": "white",
+      "cam-pan-v3": "white",
+      "cam-floodlight-v2": "white",
+      "battery-cam-pro": "white",
+      "microsd-card": "256gb"
+    },
+    "lines": [
+      {
+        "productId": "cam-v4",
+        "variantId": "white",
+        "quantity": 1
+      },
+      {
+        "productId": "cam-pan-v3",
+        "variantId": "white",
+        "quantity": 2
+      },
+      {
+        "productId": "plan-cam-unlimited",
+        "quantity": 1
+      },
+      {
+        "productId": "sense-hub",
+        "quantity": 1
+      },
+      {
+        "productId": "motion-sensor",
+        "quantity": 2
+      },
+      {
+        "productId": "microsd-card",
+        "variantId": "256gb",
+        "quantity": 2
+      }
+    ]
+  }
+}

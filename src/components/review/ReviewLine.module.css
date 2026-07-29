@@ -1,0 +1,76 @@
+.line {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.thumb {
+  width: 41px;
+  height: 41px;
+  flex: 0 0 auto;
+  border-radius: var(--radius-media);
+  background: var(--surface-card);
+  object-fit: contain;
+}
+
+/* Icon-backed rows (plan, shipping) sit on a white tile like the photos do. */
+.thumb[data-kind='icon'] {
+  padding: 8px;
+}
+
+.names {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.name {
+  font-size: var(--fs-line);
+  font-weight: 500;
+  letter-spacing: 0.07px;
+  line-height: 16px;
+  color: var(--text-obsidian);
+  text-wrap: pretty;
+}
+
+/* Bold, tinted plan name, matching the review panel's plan row. */
+.name[data-emphasis='plan'] {
+  font-size: var(--fs-plan-name);
+  font-weight: 700;
+  letter-spacing: -0.03px;
+}
+
+.highlight {
+  color: var(--color-brand);
+}
+
+/* Only shown when one product contributes more than one variant row. */
+.variantLabel {
+  font-size: var(--fs-chip);
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  line-height: 14px;
+  color: var(--text-compare-muted);
+}
+
+.planIcon {
+  width: 20px;
+  height: 24px;
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+
+/* The plan row has no thumbnail tile — just the badge glyph beside the name. */
+.line[data-layout='plan'] .main {
+  gap: 3px;
+}

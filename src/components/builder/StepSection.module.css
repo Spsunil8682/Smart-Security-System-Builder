@@ -1,0 +1,180 @@
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* The expanded step becomes a tinted, rounded panel. */
+.step[data-open='true'] {
+  padding-top: 15px;
+  background: var(--surface-panel);
+  border-radius: var(--radius-panel);
+}
+
+.eyebrow {
+  padding: 0 var(--pad-panel-x);
+  font-size: var(--fs-eyebrow);
+  font-weight: 500;
+  letter-spacing: 1.6px;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--text-eyebrow);
+}
+
+/* Wrapper carrying the design's hairline rules and the 20/15 padding. */
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 20px var(--pad-panel-x);
+  border-top: 0.5px solid var(--border-step);
+}
+
+/* Collapsed steps are ruled top *and* bottom. */
+.step[data-open='false'] .inner {
+  border-bottom: 0.5px solid var(--border-step);
+}
+
+.heading {
+  margin: 0;
+  font: inherit;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+}
+
+.titleGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.stepIcon {
+  width: 26px;
+  height: 26px;
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+
+.title {
+  font-size: var(--fs-step-title);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--text-obsidian);
+}
+
+/* Open: purple "N selected" + up chevron. Collapsed: a dark down chevron. */
+.state {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+  color: var(--text-strong);
+}
+
+.state[data-open='true'] {
+  color: var(--color-brand);
+}
+
+.count {
+  font-size: var(--fs-step-meta);
+  font-weight: 500;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+/* ── expanded body ────────────────────────────────────────────────────── */
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  animation: reveal var(--dur) var(--ease);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+  gap: var(--gap-cards);
+  align-items: stretch;
+  container-type: inline-size;
+}
+
+/*
+ * An odd number of cards leaves a single card alone on the last row. The design
+ * centres it rather than letting it hug the left column, so it spans the grid
+ * and keeps exactly one column's width.
+ *
+ * Gated to the width band where two columns are actually laid out: below 675px
+ * (2 x 330 + gap) the grid is single-column, and at 1020px it would fit three,
+ * where "last child on an odd index" would no longer mean "alone on its row".
+ */
+@container (min-width: 675px) and (max-width: 1019px) {
+  .grid > *:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    width: calc(50% - (var(--gap-cards) / 2));
+    margin-inline: auto;
+  }
+}
+
+.next {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 39px;
+  padding: 5px 24px;
+  border: 1px solid var(--color-brand);
+  border-radius: var(--radius-next);
+  color: var(--color-brand);
+  background: transparent;
+  font-size: var(--fs-next);
+  font-weight: 600;
+  line-height: 24px;
+  transition:
+    background-color var(--dur) var(--ease),
+    color var(--dur) var(--ease);
+}
+
+.next:hover {
+  background: var(--color-brand);
+  color: #fff;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .next {
+    width: 100%;
+  }
+
+  .stepIcon {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .body {
+    animation: none;
+  }
+}

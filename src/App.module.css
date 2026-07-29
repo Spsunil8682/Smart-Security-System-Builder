@@ -1,0 +1,131 @@
+.page {
+  min-height: 100vh;
+  padding: 49px 24px 80px;
+}
+
+/* Desktop: the design's 768 / 399 two-column split with a 29px gutter. */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, var(--w-builder)) var(--w-review);
+  gap: var(--gap-columns);
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+/*
+ * Only the mobile frame shows a page heading. On desktop it stays in the
+ * accessibility tree — the document keeps exactly one <h1> at every width —
+ * but is visually removed.
+ */
+.pageTitle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Fluid two columns before the single-column switch. */
+@media (max-width: 1245px) {
+  .page {
+    padding: 32px 20px 64px;
+  }
+
+  .layout {
+    width: 100%;
+    max-width: 1196px;
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 380px);
+  }
+}
+
+/* Tablet and below: stack, review panel underneath, as in the mobile frame. */
+@media (max-width: 1023px) {
+  .page {
+    padding: 24px 16px 56px;
+  }
+
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 640px;
+    gap: 20px;
+  }
+
+  .pageTitle {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+    max-width: 640px;
+    margin: 8px auto 20px;
+    font-size: clamp(26px, 7vw, 32px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.06px;
+    text-align: center;
+    color: var(--text-strong);
+  }
+}
+
+@media (max-width: 480px) {
+  .page {
+    padding: 20px 12px 48px;
+  }
+}
+
+/* ── loading + error states ───────────────────────────────────────────── */
+.status {
+  display: grid;
+  place-items: center;
+  gap: 12px;
+  min-height: 60vh;
+  text-align: center;
+  padding: 24px;
+}
+
+.statusTitle {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-strong);
+}
+
+.statusBody {
+  font-size: 14px;
+  color: var(--text-muted);
+  max-width: 42ch;
+}
+
+.retry {
+  padding: 10px 20px;
+  border-radius: var(--radius-cta);
+  background: var(--color-brand);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.spinner {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 3px solid var(--border-stepper);
+  border-top-color: var(--color-brand);
+  animation: spin 700ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 2000ms;
+  }
+}

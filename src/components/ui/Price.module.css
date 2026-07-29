@@ -1,0 +1,61 @@
+/* Compare-at + active price pairs. Two flavours: builder card and review line. */
+
+.prices {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  text-align: right;
+}
+
+.prices.line {
+  align-items: flex-end;
+  gap: 0;
+}
+
+.compare {
+  text-decoration: line-through;
+  white-space: nowrap;
+}
+
+.active {
+  white-space: nowrap;
+}
+
+/* ── card flavour: red strike-through, grey active price ───────────────── */
+.card .compare {
+  font-size: var(--fs-card-price);
+  font-weight: 400;
+  letter-spacing: 0.6px;
+  line-height: 1;
+  color: var(--color-compare-strike);
+}
+
+.card .active {
+  font-size: var(--fs-card-price);
+  font-weight: 400;
+  letter-spacing: 0.6px;
+  line-height: 1;
+  color: var(--text-price);
+}
+
+/* ── review flavour: grey strike-through, purple active price ─────────── */
+.line .compare {
+  font-size: var(--fs-line);
+  font-weight: 500;
+  letter-spacing: 0.07px;
+  line-height: 16px;
+  color: var(--text-compare-muted);
+}
+
+.line .active {
+  font-size: var(--fs-line);
+  font-weight: 600;
+  letter-spacing: 0.07px;
+  line-height: 16px;
+  color: var(--color-brand);
+}
+
+.free {
+  color: var(--color-brand);
+  font-weight: 600;
+}

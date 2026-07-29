@@ -1,0 +1,98 @@
+/* Two visual flavours of the same control: `card` (builder) and `line` (review). */
+
+.stepper {
+  display: flex;
+  align-items: center;
+  border-radius: var(--radius-control);
+  padding: 4px 0;
+}
+
+.stepper.card {
+  width: 80px;
+  justify-content: center;
+  gap: 10px;
+}
+
+.stepper.line {
+  width: 72px;
+  justify-content: space-between;
+  flex: 0 0 auto;
+}
+
+.button {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  border-radius: var(--radius-control);
+  color: var(--text-obsidian);
+  transition:
+    background-color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
+}
+
+.button:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+/* ── card flavour ─────────────────────────────────────────────────────── */
+.card .decrement {
+  background: var(--surface-card);
+  border: 2px solid var(--border-stepper);
+}
+
+.card .increment {
+  background: var(--surface-control);
+}
+
+.card .increment:hover:not(:disabled),
+.card .decrement:hover:not(:disabled) {
+  background: var(--border-stepper);
+}
+
+/* ── review-line flavour ──────────────────────────────────────────────── */
+.line .button {
+  background: var(--surface-card);
+}
+
+.line .button:hover:not(:disabled) {
+  background: var(--border-stepper);
+}
+
+.button:disabled {
+  color: var(--text-group-label);
+}
+
+/* On a card, an unavailable decrement keeps its outlined shape and only the
+   glyph greys out — matching the qty-0 cards in the design. */
+.card .decrement:disabled {
+  background: var(--surface-card);
+  border-color: var(--border-stepper);
+}
+
+/* Required items in the review panel get the filled, ruled disabled treatment. */
+.line .button:disabled {
+  background: var(--surface-control-locked);
+  border: 1px solid var(--border-divider);
+}
+
+.value {
+  min-width: 8px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-obsidian);
+}
+
+.card .value {
+  font-size: var(--fs-card-qty);
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.line .value {
+  font-size: var(--fs-line-qty);
+  font-weight: 600;
+  line-height: 16px;
+}

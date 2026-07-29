@@ -1,0 +1,111 @@
+/**
+ * Design tokens lifted directly from the Figma file's variables and styles.
+ * Nothing in a component should hardcode a colour, radius or font size.
+ */
+:root {
+  /* ── Brand ─────────────────────────────────────────────────────────── */
+  --color-brand: #4e2fd2; /* core/wyze purple */
+  --color-brand-border: rgba(78, 47, 210, 0.7); /* selected card outline */
+
+  /* ── Surfaces ──────────────────────────────────────────────────────── */
+  --surface-page: #ffffff;
+  --surface-panel: #edf4ff; /* step + review panel background */
+  --surface-card: #ffffff;
+  --surface-control: #f0f4f7; /* Gray-C/200 — plus button, card stepper */
+  --surface-control-locked: #f1f1f2; /* disabled stepper on required items */
+  --surface-chip-active: rgba(29, 240, 187, 0.04);
+
+  /* ── Text ──────────────────────────────────────────────────────────── */
+  --text-strong: #1f1f1f;
+  --text-muted: rgba(31, 31, 31, 0.75);
+  --text-obsidian: #0b0d10; /* Gray-C/Obsidian */
+  --text-eyebrow: #484848;
+  --text-price: #575757;
+  --text-compare-muted: #6f7882; /* Gray-C/600 — review compare-at */
+  --text-group-label: #a8b2bd; /* Gray-C/500 — review subheadings */
+  --text-link: #0000ee; /* "Learn More" */
+
+  /* ── Accents ───────────────────────────────────────────────────────── */
+  --color-compare-strike: #d8392b; /* card compare-at price */
+  --color-success: #0aa288; /* savings copy + active chip border */
+
+  /* ── Lines ─────────────────────────────────────────────────────────── */
+  --border-divider: #ced6de; /* review group separators */
+  --border-step: rgba(31, 31, 31, 1); /* 0.5px step header rules */
+  --border-chip: #cccccc;
+  --border-stepper: #e6ebf0; /* Gray-C/300 */
+
+  /* ── Radii ─────────────────────────────────────────────────────────── */
+  --radius-panel: 10px;
+  --radius-card: 10px;
+  --radius-media: 5px;
+  --radius-chip: 2px;
+  --radius-control: 4px;
+  --radius-next: 7px;
+  --radius-badge: 10px;
+  --radius-financing: 3px;
+  --radius-cta: 4px;
+
+  /* ── Type ──────────────────────────────────────────────────────────── */
+  --font-sans:
+    'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
+
+  --fs-eyebrow: 12px;
+  --fs-step-title: 22px;
+  --fs-step-meta: 14px;
+  --fs-card-title: 16px;
+  --fs-card-body: 12px;
+  --fs-chip: 10px;
+  --fs-card-qty: 16px;
+  --fs-card-price: 16px;
+  --fs-next: 18px;
+  --fs-review-title: 22px;
+  --fs-review-sub: 14px;
+  --fs-group-label: 12px;
+  --fs-line: 14px;
+  --fs-line-qty: 14px;
+  --fs-plan-name: 16px;
+  --fs-financing: 12px;
+  --fs-total-compare: 18px;
+  --fs-total: 24px;
+  --fs-savings: 12px;
+  --fs-checkout: 17px;
+  --fs-save-link: 14px;
+
+  /* ── Layout ────────────────────────────────────────────────────────── */
+  --w-builder: 768px;
+  --w-review: 399px;
+  --gap-columns: 29px;
+  --gap-steps: 13px;
+  --gap-cards: 15px;
+  --pad-panel-x: 15px;
+  --media-w: 101px; /* default card media box, overridden per product */
+  --media-h: 137px;
+
+  /* Motion — respects reduced-motion below. */
+  --ease: cubic-bezier(0.2, 0, 0.2, 1);
+  --dur: 180ms;
+}
+
+/* Compact scale used from tablet down, mirroring the mobile Figma frame. */
+@media (max-width: 1023px) {
+  :root {
+    --fs-step-title: 18px;
+    --fs-eyebrow: 10px;
+    --fs-review-sub: 12px;
+    --fs-line: 12px;
+    --fs-line-qty: 12px;
+    --fs-plan-name: 14px;
+    --fs-total-compare: 18px;
+    --fs-total: 24px;
+    --fs-next: 16px;
+    --gap-columns: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur: 0ms;
+  }
+}

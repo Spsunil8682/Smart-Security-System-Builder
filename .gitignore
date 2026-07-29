@@ -1,0 +1,16 @@
+node_modules/
+dist/
+coverage/
+*.local
+.DS_Store
+.env
+.env.local
+.env.*.local
+*.log
+.vite/
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# TypeScript incremental build metadata
+*.tsbuildinfo

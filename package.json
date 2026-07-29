@@ -1,0 +1,32 @@
+{
+  "name": "security-bundle-builder",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Multi-step security system bundle builder with a live review panel.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -b --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "api": "node server/index.js",
+    "dev:api": "concurrently -n api,web -c magenta,cyan \"npm:api\" \"vite --mode api\""
+  },
+  "dependencies": {
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.1.2",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "concurrently": "^9.1.2",
+    "express": "^4.21.2",
+    "typescript": "^5.7.3",
+    "vite": "^7.0.0",
+    "vitest": "^4.1.10"
+  }
+}
